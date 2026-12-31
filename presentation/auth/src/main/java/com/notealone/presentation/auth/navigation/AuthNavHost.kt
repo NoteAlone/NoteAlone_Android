@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.notealone.presentation.auth.login.CounselorLoginRoute
-import com.notealone.presentation.auth.login.UserLoginRoute
+import com.notealone.presentation.auth.login.counselor.CounselorLoginRoute
+import com.notealone.presentation.auth.login.user.UserLoginRoute
 import com.notealone.presentation.auth.roleselect.RoleSelectScreen
 import kotlinx.serialization.Serializable
 
