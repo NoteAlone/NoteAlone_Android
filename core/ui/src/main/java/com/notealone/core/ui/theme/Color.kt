@@ -1,4 +1,4 @@
-package com.notealone.app.ui.theme
+package com.notealone.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
