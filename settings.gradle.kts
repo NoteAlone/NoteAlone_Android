@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -23,4 +24,18 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "notealone-android"
+
 include(":app")
+
+// 화면
+include(":presentation:auth")
+include(":presentation:user")
+include(":presentation:counselor")
+
+// 데이터
+include(":data")
+
+// 공통 도구
+include(":core:ui")
+include(":core:network")
+include(":core:localstorage")
