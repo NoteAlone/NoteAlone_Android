@@ -1,4 +1,4 @@
-package com.notealone.presentation.user.home
+package com.notealone.presentation.counselor.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,7 +8,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-internal class UserHomeViewModel @Inject constructor(
+internal class ProfileViewModel @Inject constructor(
     private val authRepository: AuthRepository
 ) : ViewModel() {
 

@@ -1,4 +1,4 @@
-package com.notealone.presentation.counselor.home
+package com.notealone.presentation.user.mypage
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,7 +8,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-internal class CounselorHomeViewModel @Inject constructor(
+internal class MyPageViewModel @Inject constructor(
     private val authRepository: AuthRepository
 ) : ViewModel() {
 
