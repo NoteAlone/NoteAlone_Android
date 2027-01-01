@@ -1,18 +1,39 @@
 package com.notealone.presentation.user.mypage
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.notealone.core.ui.base.BaseViewModel
 import com.notealone.data.auth.repository.api.AuthRepository
+import com.notealone.presentation.user.mypage.MyPageContract.Effect
+import com.notealone.presentation.user.mypage.MyPageContract.Intent
+import com.notealone.presentation.user.mypage.MyPageContract.State
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
 internal class MyPageViewModel @Inject constructor(
     private val authRepository: AuthRepository
-) : ViewModel() {
+) : BaseViewModel<State, Intent, Effect>(State()) {
 
-    fun logout() {
-        viewModelScope.launch { authRepository.logout() }
+    override fun onIntent(intent: Intent) {
+        when (intent) {
+            Intent.LogoutClick -> logout()
+        }
+    }
+
+    private fun logout() {
+        if (uiState.value.isLoading) return
+        updateState { copy(isLoading = true) }
+
+        viewModelScope.launch {
+            try {
+                authRepository.logout()
+            } catch (_: IOException) {
+                sendEffect(Effect.ShowToast("로그아웃에 실패했어요. 다시 시도해 주세요."))
+            } finally {
+                updateState { copy(isLoading = false) }
+            }
+        }
     }
 }
