@@ -10,10 +10,8 @@
         <exclude .../>
         -->
     </cloud-backup>
-    <!--
+    <!-- 새 폰으로 옮길 때 로그인 정보는 가져가지 않는다. -->
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="file" path="datastore/session.preferences_pb" />
     </device-transfer>
-    -->
 </data-extraction-rules>

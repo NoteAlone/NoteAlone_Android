@@ -12,9 +12,13 @@ import com.notealone.presentation.user.navigation.UserNavHost
  * 나머지 묶음은 아예 만들어지지 않아서, 다른 역할의 화면으로 이동할 방법이 없다.
  */
 @Composable
-fun NoteAloneApp(sessionState: SessionState) {
+fun NoteAloneApp(
+    sessionState: SessionState,
+    onRetryClick: () -> Unit
+) {
     when (sessionState) {
         SessionState.Loading -> Unit
+        SessionState.Error -> SessionErrorScreen(onRetryClick = onRetryClick)
         SessionState.LoggedOut -> AuthNavHost()
         is SessionState.LoggedIn -> when (sessionState.role) {
             UserRole.USER -> UserNavHost()

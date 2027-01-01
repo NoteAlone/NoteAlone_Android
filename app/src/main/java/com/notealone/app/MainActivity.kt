@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
             NoteAloneTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     Box(Modifier.safeDrawingPadding()) {
-                        NoteAloneApp(sessionState = sessionState)
+                        NoteAloneApp(sessionState = sessionState, onRetryClick = viewModel::retry)
                     }
                 }
             }

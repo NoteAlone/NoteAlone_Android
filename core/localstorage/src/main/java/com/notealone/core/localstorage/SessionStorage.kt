@@ -1,7 +1,9 @@
 package com.notealone.core.localstorage
 
 import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -10,7 +12,11 @@ import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-private val Context.sessionDataStore by preferencesDataStore(name = "session")
+// 파일이 깨졌으면 비우고 다시 시작한다. (로그아웃 상태가 된다)
+private val Context.sessionDataStore by preferencesDataStore(
+    name = "session",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 /** 로그인 정보(토큰, 역할)를 폰에 저장하고 꺼낸다. */
 @Singleton
