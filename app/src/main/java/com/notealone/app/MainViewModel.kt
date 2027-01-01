@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -48,13 +47,14 @@ class MainViewModel @Inject constructor(
     }
 
     private fun readSession(): Flow<SessionState> = authRepository.currentRole
-        .map { role -> if (role == null) SessionState.LoggedOut else SessionState.LoggedIn(role) }
+        .map<UserRole?, SessionState> { role ->
+            if (role == null) SessionState.LoggedOut else SessionState.LoggedIn(role)
+        }
         .retryWhen { cause, attempt ->
             val canRetry = cause is IOException && attempt < MAX_RETRY
             if (canRetry) delay(RETRY_DELAY_MS)
             canRetry
         }
-        .onStart { emit(SessionState.Loading) }
         .catch { cause -> if (cause is IOException) emit(SessionState.Error) else throw cause }
 
     private companion object {
