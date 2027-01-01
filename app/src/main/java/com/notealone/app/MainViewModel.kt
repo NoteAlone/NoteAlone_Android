@@ -20,16 +20,6 @@ import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
-sealed interface SessionState {
-    /** 저장된 로그인 정보를 읽는 중 */
-    data object Loading : SessionState
-
-    /** 저장된 로그인 정보를 읽지 못함. 로그아웃된 것은 아니다. */
-    data object Error : SessionState
-    data object LoggedOut : SessionState
-    data class LoggedIn(val role: UserRole) : SessionState
-}
-
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val authRepository: AuthRepository
