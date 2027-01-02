@@ -24,6 +24,7 @@ class PresentationConventionPlugin : Plugin<Project> {
                 add("implementation", lib("androidx-navigation-compose"))
                 add("implementation", lib("hilt-viewmodel-compose"))
                 add("implementation", lib("kotlinx-serialization-json"))
+                add("implementation", lib("lottie-compose"))
             }
         }
     }
