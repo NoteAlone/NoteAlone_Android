@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+early_access: false
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  collapse_walkthrough: true
+  poem: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    base_branches:
+      - main
+      - develop
+
+  path_filters:
+    - "!**/build/**"
+    - "!**/generated/**"
+    - "!**/*.md"
+
+  path_instructions:
+    - path: "**/*.kt"
+      instructions: |
+        !! 사용 금지, val 우선, GlobalScope 금지, 하드코딩된 키와 비밀번호 금지.
+        일기와 상담 내용, 토큰을 로그로 남기지 않는지 확인한다.
+        하드코딩 문자열은 지적하지 않는다. 띄어쓰기, 줄바꿈은 ktlint가 검사하므로 지적하지 않는다.
+
+    - path: "presentation/**/*.kt"
+      instructions: |
+        일반 사용자(user)와 상담사(counselor) 화면 모듈은 서로 의존하면 안 된다.
+        두 역할이 같이 쓰는 컴포넌트는 core:ui에 둔다.
+        state hoisting, 구성 변경 대응, LaunchedEffect key, 접근성(contentDescription, 48dp 터치 영역)을 확인한다.
+
+    - path: "**/*ViewModel.kt"
+      instructions: |
+        MutableStateFlow는 private으로 두고 StateFlow로 공개한다. Activity나 Context를 보관하지 않는다.
+
+    - path: "core/ui/**/*.kt"
+      instructions: |
+        공통 컴포넌트는 Modifier 매개변수를 받고 @Preview를 제공한다. 색상은 테마에 정의된 값을 쓴다.
+
+    - path: "data/**/*.kt"
+      instructions: |
+        data는 presentation을 import하면 안 된다. DTO를 화면에 그대로 넘기지 않고 model로 바꾼다.
+
+    - path: "**/*.gradle.kts"
+      instructions: |
+        라이브러리 버전은 libs.versions.toml에서 관리한다. 비밀번호를 평문으로 적지 않는다.
+
+  tools:
+    gitleaks:
+      enabled: true
+
+chat:
+  auto_reply: true
